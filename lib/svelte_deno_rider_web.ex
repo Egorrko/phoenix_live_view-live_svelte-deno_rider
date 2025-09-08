@@ -91,6 +91,8 @@ defmodule SvelteDenoRiderWeb do
       alias Phoenix.LiveView.JS
       alias SvelteDenoRiderWeb.Layouts
 
+      import LiveSvelte
+
       # Routes generation with the ~p sigil
       unquote(verified_routes())
     end

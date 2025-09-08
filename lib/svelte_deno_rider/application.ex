@@ -8,6 +8,7 @@ defmodule SvelteDenoRider.Application do
   @impl true
   def start(_type, _args) do
     children = [
+      {NodeJS.Supervisor, [path: LiveSvelte.SSR.NodeJS.server_path(), pool_size: 4]},
       SvelteDenoRiderWeb.Telemetry,
       SvelteDenoRider.Repo,
       {DNSCluster, query: Application.get_env(:svelte_deno_rider, :dns_cluster_query) || :ignore},

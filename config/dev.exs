@@ -2,8 +2,8 @@ import Config
 
 # Configure your database
 config :svelte_deno_rider, SvelteDenoRider.Repo,
-  username: "postgres",
-  password: "postgres",
+  username: "admin",
+  password: "admin",
   hostname: "localhost",
   database: "svelte_deno_rider_dev",
   stacktrace: true,
@@ -19,13 +19,14 @@ config :svelte_deno_rider, SvelteDenoRider.Repo,
 config :svelte_deno_rider, SvelteDenoRiderWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
-  http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
+  http: [ip: {0,0,0,0}, port: String.to_integer(System.get_env("PORT") || "4000")],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: "Tuo3f5A20hTl8zNjEuYHx8B3pKMkmQSmH4ghOC04eLH6JNbQj0AJ9tcY3omUXTAd",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:svelte_deno_rider, ~w(--sourcemap=inline --watch)]},
+    node: ["build.js", "--watch", cd: Path.expand("../assets", __DIR__)],
+    # esbuild: {Esbuild, :install_and_run, [:svelte_deno_rider, ~w(--sourcemap=inline --watch)]},
     tailwind: {Tailwind, :install_and_run, [:svelte_deno_rider, ~w(--watch)]}
   ]
 

@@ -17,7 +17,7 @@ defmodule SvelteDenoRiderWeb.Router do
   scope "/", SvelteDenoRiderWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", HelloWorldLive
   end
 
   # Other scopes may use custom stacks.
