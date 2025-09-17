@@ -8,7 +8,6 @@ defmodule SvelteDenoRider.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      {NodeJS.Supervisor, [path: LiveSvelte.SSR.NodeJS.server_path(), pool_size: 4]},
       SvelteDenoRiderWeb.Telemetry,
       SvelteDenoRider.Repo,
       {DNSCluster, query: Application.get_env(:svelte_deno_rider, :dns_cluster_query) || :ignore},
@@ -16,7 +15,8 @@ defmodule SvelteDenoRider.Application do
       # Start a worker by calling: SvelteDenoRider.Worker.start_link(arg)
       # {SvelteDenoRider.Worker, arg},
       # Start to serve requests, typically the last entry
-      SvelteDenoRiderWeb.Endpoint
+      SvelteDenoRiderWeb.Endpoint,
+      {DenoRider, [main_module_path: "priv/svelte/server.js"]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

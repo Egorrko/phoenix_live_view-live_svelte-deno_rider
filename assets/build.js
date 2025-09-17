@@ -36,10 +36,11 @@ let optsClient = {
 
 let optsServer = {
     entryPoints: ["js/server.js"],
-    platform: "node",
+    platform: "neutral",
     bundle: true,
-    minify: false,
-    target: "node19.6.1",
+    minify: true,
+    target: "esnext",
+    format: "esm",
     conditions: serverConditions,
     alias: {svelte: "svelte"},
     outdir: "../priv/svelte",
@@ -53,6 +54,11 @@ let optsServer = {
             compilerOptions: {dev: !deploy, css: "injected", generate: "server"},
         }),
     ],
+    mainFields: ["module", "main"],
+    resolveExtensions: [".js", ".mjs", ".ts", ".json"],
+    footer: {
+        js: "globalThis.render = render2;",
+    },
 }
 
 if (watch) {

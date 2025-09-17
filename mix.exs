@@ -65,7 +65,8 @@ defmodule SvelteDenoRider.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:live_svelte, "~> 0.16.0"}
+      {:live_svelte, "~> 0.16.0"},
+      {:deno_rider, "~> 0.2.0"}
     ]
   end
 
